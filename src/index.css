@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&family=Cinzel:wght@400;500;600;700;800;900&family=Lato:wght@100;300;400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 20%;
+    --primary: 214 100% 33%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 100% 56%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 53%;
+    --accent: 43 65% 52%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 214 100% 33%;
+    --radius: 0.625rem;
+    
+    /* Custom Church Colors */
+    --church-blue: #0047AB;
+    --church-blue-light: #1E90FF;
+    --church-blue-dark: #002A66;
+    --church-gold: #D4AF37;
+    --church-white: #FFFFFF;
+    --church-gray-light: #F5F5F5;
+    --church-gray-medium: #888888;
+    --church-gray-dark: #333333;
+    
+    /* Animation Easings */
+    --ease-sacred: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-ascension: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-reverence: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-reveal: cubic-bezier(0.87, 0, 0.13, 1);
+    --ease-float: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white text-church-gray-dark font-body antialiased;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Button Styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-church-blue text-white font-body font-semibold text-sm tracking-wider uppercase rounded transition-all duration-300;
+  }
+  
+  .btn-primary:hover {
+    @apply bg-church-blue-dark shadow-glow transform -translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-white text-white font-body font-semibold text-sm tracking-wider uppercase rounded transition-all duration-300;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-white text-church-blue transform -translate-y-0.5;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-church-blue text-church-blue font-body font-semibold text-sm tracking-wider uppercase rounded transition-all duration-300;
+  }
+  
+  .btn-outline:hover {
+    @apply bg-church-blue text-white transform -translate-y-0.5;
+  }
+  
+  /* Section Styles */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+  
+  .container-custom {
+    @apply w-full max-w-[1728px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12;
+  }
+  
+  /* Text Styles */
+  .text-eyebrow {
+    @apply text-xs font-body font-semibold tracking-[0.2em] uppercase text-church-blue;
+  }
+  
+  .text-headline {
+    @apply text-4xl md:text-5xl lg:text-6xl font-display font-normal leading-tight text-church-gray-dark;
+  }
+  
+  .text-subheadline {
+    @apply text-lg md:text-xl font-body font-normal leading-relaxed text-church-gray-medium;
+  }
+  
+  /* Card Styles */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  
+  .card-hover:hover {
+    @apply transform -translate-y-2 shadow-xl;
+  }
+  
+  /* Link Underline Animation */
+  .link-underline {
+    @apply relative;
+  }
+  
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 w-0 h-0.5 bg-church-blue transition-all duration-300;
+    transform: translateX(-50%);
+  }
+  
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+  
+  /* Gradient Overlays */
+  .gradient-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent;
+  }
+  
+  .gradient-overlay-blue {
+    @apply absolute inset-0 bg-gradient-to-r from-church-blue/90 to-church-blue/60;
+  }
+  
+  /* Image Hover Zoom */
+  .img-zoom {
+    @apply overflow-hidden;
+  }
+  
+  .img-zoom img {
+    @apply transition-transform duration-500;
+  }
+  
+  .img-zoom:hover img {
+    @apply scale-110;
+  }
+}
+
+@layer utilities {
+  /* Animation Delays */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  .animation-delay-700 { animation-delay: 700ms; }
+  .animation-delay-800 { animation-delay: 800ms; }
+  
+  /* Custom Scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Text Shadow */
+  .text-shadow {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+  
+  /* Backdrop Blur */
+  .backdrop-blur-custom {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
